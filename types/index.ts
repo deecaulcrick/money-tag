@@ -23,7 +23,4 @@ export type Analysis = {
   confidence_notes?: string;
 };
 
-export type StructuredAI = {
-  summary: string;
-  analysis: Analysis;
-};
+export type StructuredAI = { summary: string; analysis: Analysis };
