@@ -1,12 +1,20 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Instrument_Serif, DM_Sans } from "next/font/google";
 import "./globals.css";
 
 // import Header from "@/components/Header";
 
-const inter = Inter({
-  variable: "--font-inter",
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-instrument-serif",
+  weight: "400",      // Only 400 exists for this font
   subsets: ["latin"],
+  display: "swap",
+});
+
+const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
+  subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -22,10 +30,11 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${inter.variable}  antialiased`}
+        className={`${instrumentSerif.variable}  ${dmSans.variable} antialiased `}
       >
         {/* <Header /> */}
-        <main className="max-w-5xl mx-auto px-4 py-8">{children}</main>
+        {/* <main className="max-w-5xl mx-auto px-4 py-8">{children}</main> */}
+        {children}
       </body>
     </html>
   );

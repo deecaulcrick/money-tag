@@ -1,26 +1,50 @@
-// types/index.ts
-export type Transaction = {
+export interface Transaction {
   date: string;
   description: string;
   amount: number;
-  raw?: string;
-};
-
-export type CategoryTotal = {
   category: string;
-  total: number;
-  percent_of_expenses?: number;
-  low_confidence?: boolean;
-};
+}
 
-export type Analysis = {
-  total_income: number;
-  total_expenses: number;
-  category_totals: CategoryTotal[];
-  top_transactions: Transaction[];
-  "30_day_plan": string[];
-  quick_tips: string[];
-  confidence_notes?: string;
-};
+export interface CategorySpending {
+  category: string;
+  amount: number;
+  percentage: number;
+  fill: string;
+}
 
-export type StructuredAI = { summary: string; analysis: Analysis };
+export interface MonthlyTrend {
+  month: string;
+  income: number;
+  expenses: number;
+  net: number;
+}
+export interface WeeklyTrend {
+  month: string;
+  income: number;
+  expenses: number;
+  net: number;
+}
+
+export interface FinancialAdvice {
+  type: 'warning' | 'success' | 'info';
+  category: string;
+  message: string;
+}
+
+export interface AnalysisResult {
+  summary: {
+    totalIncome: number;
+    totalExpenses: number;
+    netSavings: number;
+    savingsRate: number;
+    largestExpense: { description: string; amount: number };
+    transactionCount: number;
+  };
+  categories: CategorySpending[];
+  monthlyTrends: MonthlyTrend[];
+  weeklyTrends: WeeklyTrend[];
+  topExpenses: Transaction[];
+  recurringExpenses: Transaction[];
+  advice: FinancialAdvice[];
+  insights: string[];
+}
